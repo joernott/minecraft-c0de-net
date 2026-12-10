@@ -49,7 +49,7 @@ dependencies {
     mailLibraries.forEach { implementation(it) }
     testImplementation(c0deRunner(c0deVersion))
     // A mail server (SMTP and IMAP) in the tests
-    testImplementation("com.icegreen:greenmail-junit5:2.1.15")
+    testImplementation("com.icegreen:greenmail-junit5:2.1.17")
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
