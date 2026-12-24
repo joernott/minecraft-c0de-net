@@ -1,4 +1,4 @@
-package de.joernott.c0denet.core.mail;
+package de.joernott.c0denet.core.mail.angus;
 
 import de.joernott.c0denet.core.http.NetError;
 import de.joernott.c0denet.core.http.NetException;

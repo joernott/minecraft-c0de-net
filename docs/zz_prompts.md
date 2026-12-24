@@ -207,3 +207,7 @@ push c0de net when the tests pass
 ## 2026-11-21 – Sprint 19 choices confirmed, c0de paint goes ahead
 
 I confirm the choices you made in c0de sprint 19. As long as there is no content change in c0de-net, don't release a new version. Please go ahead with as many sprints/tasks of c0de-paint as you can
+
+## 2026-12-24 – Optimizing c0de net
+
+(prompt in minecraft-c0de) please implement 22.1 and also run the smoke tests, I fixed the connection speed issue. Then publish 0.7.3 and proceed with optimizing c0de-net and c0de-paint as well

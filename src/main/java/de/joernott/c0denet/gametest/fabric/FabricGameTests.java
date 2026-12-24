@@ -52,5 +52,10 @@ public class FabricGameTests {
     public void programsGetMailErrors(GameTestHelper helper) {
         MailTests.programsGetMailErrors(helper);
     }
+
+    @GameTest(template = SmokeTests.EMPTY_STRUCTURE, timeoutTicks = 2000)
+    public void programsSendMail(GameTestHelper helper) {
+        MailTests.programsSendMail(helper);
+    }
 }
 //?}

@@ -24,18 +24,21 @@ repositories {
     c0deReleases()
 }
 
+// The jars of the mail libraries, each without its dependencies (mailLibraries lists them all)
+val mailJars: Configuration by configurations.creating {
+    isCanBeConsumed = false
+    isTransitive = false
+}
+val mailIndex = registerMailIndex()
+
 dependencies {
     // c0de of the same Minecraft version, which runs the programs that use the library
     implementation(c0de("neoforge", sc.current.version, sc.properties["deps.c0de"]))
-    // c0de_net/mail: Jakarta Mail with Angus Mail, embedded in the mod jar
-    mailLibraries.forEach { library ->
-        implementation(library)
-        val (group, name, version) = library.split(":")
-        jarJar("$group:$name:[$version,${version.substringBefore('.').toInt() + 1}.0)") {
-            version {
-                prefer(version)
-            }
-        }
+    // c0de_net/mail: Jakarta Mail with Angus Mail. The mod is compiled against them; their jars are files in the mod
+    // jar, which MailRuntime loads when a program first uses mail (task 10.2)
+    mailLibraries.forEach {
+        compileOnly(it)
+        mailJars(it)
     }
 }
 
@@ -97,14 +100,6 @@ neoForge {
     }
 }
 
-// Created by ModDevGradle once the NeoForge version is set: libraries for development runs, which are not mods
-// (the jar-in-jar libraries are only unpacked in production). From 1.21.11 on, the normal runtime classpath is used.
-if (sc.current.parsed < "1.21.11") {
-    dependencies {
-        mailLibraries.forEach { "additionalRuntimeClasspath"(it) }
-    }
-}
-
 java {
     withSourcesJar()
     targetCompatibility = requiredJava
@@ -142,6 +137,10 @@ tasks {
         filesMatching("META-INF/neoforge.mods.toml") { expand(props) }
 
         exclude("fabric.mod.json")
+
+        // The mail libraries as files of the mod, with the list of their names (MailRuntime)
+        from(mailJars) { into(MAIL_FOLDER) }
+        from(mailIndex) { into(MAIL_FOLDER) }
     }
 
     named("createMinecraftArtifacts") {

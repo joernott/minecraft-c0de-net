@@ -147,6 +147,10 @@ Since 0.4.0, c0de net has a second library: `c0de_net/mail` sends mail over SMTP
 
 c0de net uses [Angus Mail](https://eclipse-ee4j.github.io/angus-mail/), the implementation of Jakarta Mail, embedded in its jar (angus-mail, jakarta.mail-api, jakarta.activation-api and angus-activation, about 0.8 MB together).
 
+Since sprint 10, the four jars are plain files of the mod (the folder `c0de_net_lib` with the list `index.txt`), not libraries of the game (jar-in-jar): NeoForge keeps embedded libraries in memory from the start of the game, on servers too, although only clients ever use them and only when a program calls c0de_net/mail. The first call reads the jars and loads their classes with a class loader of c0de net (`MailRuntime`, `MailClassLoader`), which defines the classes of the libraries and the classes of c0de net that use them (the package `core.mail.angus`) itself and asks the mod's class loader for everything else. The libraries configure themselves from resources below `META-INF`; the loader finds these only in the four jars, so mail libraries of other mods and of c0de net don't mix. The program runner and the unit tests have the libraries on the class path and use them directly.
+
+The name of the computer is not looked up and not sent: the Message-ID ends with the domain of the sender (`mail.from`), and the client introduces itself to the SMTP server as `[127.0.0.1]` (`mail.smtp.localhost`). Jakarta Mail would otherwise ask the network for the name of the computer for both, which took more than a second on some systems and told the mail server the name of the player's computer.
+
 ### Types
 
 The connection data are struct types, like HTTP_CONNECTION. Programs declare them with `VARIABLE mail STRUCT c0de_net/mail/SMTP_SERVER` and set their elements with ASSIGN; every element has the default value of its type, and the defaults are the common case. The element `password` has the tag `security: "sensitive"` by its declaration, so the debugging tool shows `***` for it (c0de docs/concept/20-lib-security.md). The program decides how it fills it, e.g. from a SECRET of the vault of c0de.

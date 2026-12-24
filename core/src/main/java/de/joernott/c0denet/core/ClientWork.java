@@ -3,17 +3,17 @@ package de.joernott.c0denet.core;
 import de.joernott.c0denet.core.http.NetRequest;
 import de.joernott.c0denet.core.http.NetResponse;
 import de.joernott.c0denet.core.http.RequestSender;
-import de.joernott.c0denet.core.mail.MailClient;
 import de.joernott.c0denet.core.mail.MailRequest;
+import de.joernott.c0denet.core.mail.MailRuntime;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
  * What the client of a player does with a request of the server (docs/concept.md#running-requests-on-the-client): an
- * HTTP request of c0de_net/http goes to the HTTP client of Java, a call of c0de_net/mail to {@link MailClient} in a
- * thread of its own. Both answer with bytes, which go back to the server in parts. The GameTests use it in the server
- * for mock players.
+ * HTTP request of c0de_net/http goes to the HTTP client of Java, a call of c0de_net/mail to the mail libraries
+ * ({@link MailRuntime}) in a thread of its own. Both answer with bytes, which go back to the server in parts. The
+ * GameTests use it in the server for mock players.
  */
 public final class ClientWork {
     private static final RequestSender HTTP = new RequestSender();
@@ -41,7 +41,7 @@ public final class ClientWork {
     public static CompletableFuture<byte[]> run(byte[] request, long maxResponseSize) {
         if (isMail(request)) {
             MailRequest mail = MailRequest.fromBytes(request);
-            return CompletableFuture.supplyAsync(() -> MailClient.run(mail).toBytes(), MAIL);
+            return CompletableFuture.supplyAsync(() -> MailRuntime.run(mail).toBytes(), MAIL);
         }
         NetRequest http = NetRequest.fromBytes(request);
         return HTTP.send(http, maxResponseSize).thenApply(NetResponse::toBytes);

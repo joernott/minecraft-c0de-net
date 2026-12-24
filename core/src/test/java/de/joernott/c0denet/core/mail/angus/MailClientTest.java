@@ -1,4 +1,4 @@
-package de.joernott.c0denet.core.mail;
+package de.joernott.c0denet.core.mail.angus;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -10,6 +10,10 @@ import com.icegreen.greenmail.junit5.GreenMailExtension;
 import com.icegreen.greenmail.util.ServerSetupTest;
 import de.joernott.c0denet.core.http.NetError;
 import de.joernott.c0denet.core.http.NetException;
+import de.joernott.c0denet.core.mail.MailAnswer;
+import de.joernott.c0denet.core.mail.MailOperation;
+import de.joernott.c0denet.core.mail.MailRequest;
+import de.joernott.c0denet.core.mail.MailServer;
 import jakarta.mail.internet.MimeMessage;
 import java.util.List;
 import java.util.Map;
@@ -70,6 +74,9 @@ class MailClientTest {
         MimeMessage[] received = mail.getReceivedMessages();
         assertEquals(2, received.length, "to and cc");
         assertEquals("Grüße", received[0].getSubject());
+        // The Message-ID has the domain of the sender, not the name of the computer
+        assertTrue(received[0].getMessageID().endsWith("@example.com>"), received[0].getMessageID());
+        assertEquals(received[0].getMessageID(), answer.text());
         assertTrue(((String) received[0].getContent()).contains("Creeper: 0"));
         assertEquals("base@example.com", received[0].getReplyTo()[0].toString());
     }

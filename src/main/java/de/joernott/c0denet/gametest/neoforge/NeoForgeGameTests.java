@@ -53,5 +53,10 @@ public class NeoForgeGameTests {
     public static void programsGetMailErrors(GameTestHelper helper) {
         MailTests.programsGetMailErrors(helper);
     }
+
+    @GameTest(template = "empty", timeoutTicks = 2000)
+    public static void programsSendMail(GameTestHelper helper) {
+        MailTests.programsSendMail(helper);
+    }
 }
 *///?}

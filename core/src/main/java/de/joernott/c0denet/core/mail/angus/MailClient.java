@@ -1,7 +1,11 @@
-package de.joernott.c0denet.core.mail;
+package de.joernott.c0denet.core.mail.angus;
 
 import de.joernott.c0denet.core.http.NetError;
 import de.joernott.c0denet.core.http.NetException;
+import de.joernott.c0denet.core.mail.MailAnswer;
+import de.joernott.c0denet.core.mail.MailOperation;
+import de.joernott.c0denet.core.mail.MailRequest;
+import de.joernott.c0denet.core.mail.MailServer;
 import jakarta.mail.AuthenticationFailedException;
 import jakarta.mail.Flags;
 import jakarta.mail.Folder;
@@ -48,6 +52,9 @@ public final class MailClient {
             "\\DELETED", Flags.Flag.DELETED,
             "\\DRAFT", Flags.Flag.DRAFT);
 
+    /** What SMTP_SEND calls the computer in the greeting of the server: an address that names no host. */
+    static final String LOCAL_HOST = "[127.0.0.1]";
+
     private MailClient() {}
 
     /**
@@ -90,7 +97,13 @@ public final class MailClient {
         }
         Session session = session(server, "smtp");
         MimeMessage message = new MimeMessage(session);
-        message.setFrom(address(server.from(), "from"));
+        InternetAddress from = address(server.from(), "from");
+        message.setFrom(from);
+        // Without these, Jakarta Mail looks up the name of the computer for the Message-ID and for the greeting of
+        // the server (EHLO), which takes seconds where Java prefers IPv6 (NeoForge), and tells it to the server and
+        // the recipients. The Message-ID ends with the domain of the sender instead, and the greeting names no host.
+        session.getProperties().put("mail.from", from.getAddress());
+        session.getProperties().put("mail.smtp.localhost", LOCAL_HOST);
         message.setRecipients(Message.RecipientType.TO, to.toArray(new InternetAddress[0]));
         message.setRecipients(Message.RecipientType.CC, cc.toArray(new InternetAddress[0]));
         message.setRecipients(Message.RecipientType.BCC, bcc.toArray(new InternetAddress[0]));

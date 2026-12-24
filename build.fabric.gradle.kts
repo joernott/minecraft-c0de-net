@@ -31,6 +31,13 @@ sourceSets.main {
         .forEach { resources.srcDir(it) }
 }
 
+// The jars of the mail libraries, each without its dependencies (mailLibraries lists them all)
+val mailJars: Configuration by configurations.creating {
+    isCanBeConsumed = false
+    isTransitive = false
+}
+val mailIndex = registerMailIndex()
+
 dependencies {
     minecraft("com.mojang:minecraft:${sc.current.version}")
     val parchment = sc.properties.getOrNull("deps.parchment")
@@ -50,15 +57,17 @@ dependencies {
     modImplementation("net.fabricmc.fabric-api:fabric-api:${sc.properties.get("deps.fabric_api")}")
     // c0de of the same Minecraft version, which runs the programs that use the library
     modImplementation(c0de("fabric", sc.current.version, sc.properties["deps.c0de"]))
-    // c0de embeds snakeyaml and, since 0.6.0, kdbx and Bouncy Castle (its persistent vault) with jar-in-jar; the
-    // development runs before 26.1 don't load the embedded jars
+    // c0de embeds snakeyaml with jar-in-jar; the development runs before 26.1 don't load the embedded jar.
+    // (The libraries of its persistent vault are classes of c0de since 0.7.3.)
     if (sc.current.parsed < "26.1") {
         localRuntime("org.snakeyaml:snakeyaml-engine:3.2")
-        localRuntime("de.soderer:kdbx:26.1.10")
-        localRuntime("org.bouncycastle:bcprov-jdk18on:1.86")
     }
-    // c0de_net/mail: Jakarta Mail with Angus Mail, embedded in the mod jar (include is not transitive)
-    mailLibraries.forEach { include(implementation(it)!!) }
+    // c0de_net/mail: Jakarta Mail with Angus Mail. The mod is compiled against them; their jars are files in the mod
+    // jar, which MailRuntime loads when a program first uses mail (task 10.2)
+    mailLibraries.forEach {
+        compileOnly(it)
+        mailJars(it)
+    }
 }
 
 loom {
@@ -150,6 +159,10 @@ tasks {
         filesMatching("fabric.mod.json") { expand(props) }
 
         exclude("META-INF/neoforge.mods.toml")
+
+        // The mail libraries as files of the mod, with the list of their names (MailRuntime)
+        from(mailJars) { into(MAIL_FOLDER) }
+        from(mailIndex) { into(MAIL_FOLDER) }
     }
 
     // Includes the license file in the built mod

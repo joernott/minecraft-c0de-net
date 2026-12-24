@@ -101,14 +101,14 @@ public final class HttpTests {
             END FUNCTION
             """;
 
-    private static ItemStack variable(String name, String type, String value) {
+    static ItemStack variable(String name, String type, String value) {
         ItemStack item = new ItemStack(C0deItems.VARIABLE_ITEM.get());
         new ValueItem.Contents(name, type, value).writeTo(item);
         return item;
     }
 
     /** The results of a finished process by name, as JSON (strings in quotes). */
-    private static Map<String, String> results(TriggerBlockEntity trigger) {
+    static Map<String, String> results(TriggerBlockEntity trigger) {
         Map<String, String> results = new HashMap<>();
         for (int i = 0; i < trigger.output().getContainerSize(); i++) {
             ValueItem.Contents result = ValueItem.Contents.of(trigger.output().getItem(i));
