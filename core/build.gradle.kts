@@ -6,7 +6,7 @@
 // scripts/check-whitespace.sh, because Spotless only accepts files within its project directory.
 plugins {
     `java-library`
-    id("com.diffplug.spotless") version "8.11.0"
+    id("com.diffplug.spotless") version "8.12.0"
 }
 
 repositories {
@@ -24,7 +24,7 @@ dependencies {
     // c0de_net/mail (docs/concept.md#the-library-c0de_netmail): Jakarta Mail with its implementation Angus Mail
     implementation("org.eclipse.angus:angus-mail:2.0.5")
     // A mail server (SMTP and IMAP) in the tests
-    testImplementation("com.icegreen:greenmail-junit5:2.1.15")
+    testImplementation("com.icegreen:greenmail-junit5:2.1.18")
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")

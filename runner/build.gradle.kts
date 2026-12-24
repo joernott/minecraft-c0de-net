@@ -6,7 +6,7 @@
 //   java -cp c0de-runner-<c0de version>.jar:c0de-net-runner-<version>.jar de.joernott.c0de.core.runner.Main program.c0de
 plugins {
     `java-library`
-    id("com.diffplug.spotless") version "8.11.0"
+    id("com.diffplug.spotless") version "8.12.0"
 }
 
 repositories {
@@ -49,7 +49,7 @@ dependencies {
     mailLibraries.forEach { implementation(it) }
     testImplementation(c0deRunner(c0deVersion))
     // A mail server (SMTP and IMAP) in the tests
-    testImplementation("com.icegreen:greenmail-junit5:2.1.15")
+    testImplementation("com.icegreen:greenmail-junit5:2.1.18")
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
