@@ -2,6 +2,14 @@
 
 All notable changes of c0de net. The section of a version is also its changelog on Modrinth.
 
+## 0.4.1
+
+Less memory, for c0de 0.6.1 and newer, built against c0de 0.7.3.
+
+- **Memory**: the mail libraries (Angus Mail and Jakarta Mail) are loaded when a program first uses `c0de_net/mail`, not when the game starts. On a NeoForge server c0de net now takes about 0.5 MB instead of about 3 MB of memory.
+- **No lookup of the computer's name**: sending mail no longer looks up the name of the player's computer, which took more than a second on some systems and told the mail server that name. The Message-ID of a mail ends with the domain of the sender, and the client greets the mail server as `[127.0.0.1]`.
+- **c0de 0.6.1** or newer is still required.
+
 ## 0.4.0
 
 Mail, and the handbook as a binder of c0de, for c0de 0.6.1.
