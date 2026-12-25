@@ -211,3 +211,7 @@ I confirm the choices you made in c0de sprint 19. As long as there is no content
 ## 2026-12-24 – Optimizing c0de net
 
 (prompt in minecraft-c0de) please implement 22.1 and also run the smoke tests, I fixed the connection speed issue. Then publish 0.7.3 and proceed with optimizing c0de-net and c0de-paint as well
+
+## 2026-12-25 – Pushing sprint 10 and releasing c0de net 0.4.1
+
+yes, push both and release c0de net 0.4.1. Before that, check for library updates, Dependabot pull reqests etc

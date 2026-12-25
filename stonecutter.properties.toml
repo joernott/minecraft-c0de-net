@@ -31,12 +31,12 @@ deps.parchment = "2024.11.17"
 [fabric."1.21.1"]
 # Compatibility range in fabric.mod.json
 mod.mc_compat = "~1.21.1"
-deps.fabric_api = "0.116.17+1.21.1"
+deps.fabric_api = "0.116.19+1.21.1"
 
 [neoforge."1.21.1"]
 # Compatibility range in neoforge.mods.toml
 mod.mc_compat = "[1.21.1, 1.21.2)"
-deps.neo_loader = "21.1.264"
+deps.neo_loader = "21.1.268"
 
 ["1.21.11"]
 mod.mc_releases = "1.21.11"
@@ -44,7 +44,7 @@ deps.parchment = "2025.12.20"
 
 [fabric."1.21.11"]
 mod.mc_compat = "~1.21.11"
-deps.fabric_api = "0.141.6+1.21.11"
+deps.fabric_api = "0.141.7+1.21.11"
 
 [neoforge."1.21.11"]
 mod.mc_compat = "[1.21.11, 1.21.12)"
@@ -57,11 +57,11 @@ deps.fabric_loader = "0.20.1"
 
 [fabric."26.1.2"]
 mod.mc_compat = "~26.1.2"
-deps.fabric_api = "0.155.3+26.1.2"
+deps.fabric_api = "0.155.5+26.1.2"
 
 [neoforge."26.1.2"]
 mod.mc_compat = "[26.1.2, 26.1.3)"
-deps.neo_loader = "26.1.2.124"
+deps.neo_loader = "26.1.2.130"
 
 ["26.2"]
 mod.mc_releases = "26.2"
@@ -69,11 +69,11 @@ deps.fabric_loader = "0.20.1"
 
 [fabric."26.2"]
 mod.mc_compat = "~26.2"
-deps.fabric_api = "0.161.0+26.2"
+deps.fabric_api = "0.161.2+26.2"
 
 [neoforge."26.2"]
 mod.mc_compat = "[26.2, 26.2.1)"
-deps.neo_loader = "26.2.0.93"
+deps.neo_loader = "26.2.0.95"
 
 ["26.3"]
 mod.mc_releases = "26.3"
@@ -81,8 +81,8 @@ deps.fabric_loader = "0.20.1"
 
 [fabric."26.3"]
 mod.mc_compat = "~26.3"
-deps.fabric_api = "0.165.0+26.3"
+deps.fabric_api = "0.170.0+26.3"
 
 [neoforge."26.3"]
 mod.mc_compat = "[26.3, 26.3.1)"
-deps.neo_loader = "26.3.0.99"
+deps.neo_loader = "26.3.0.119"
