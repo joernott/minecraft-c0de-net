@@ -45,6 +45,7 @@ A task is done when
 | 8 | c0de 0.6.x and mail (0.4.0) | c0de net runs on c0de 0.6.1, its handbook is a binder of c0de's handbooks instead of a Patchouli book, the build tools are up to date, and the new library c0de_net/mail sends mail over SMTP and reads it over IMAP |  |
 | 9 | c0de 0.6.2 and 0.7.0 | c0de net is built and tested against the current c0de and requires c0de 0.6.1 or any later version below 1.0.0 | ✅ |
 | 10 | Memory | The mail libraries are loaded when a program first uses mail, not with the game: c0de net takes 0.5 MB instead of 3.2 MB of a NeoForge server's memory | ✅ |
+| 11 | c0de 0.7.4 (0.4.2) | Built and tested against c0de 0.7.4 and released as 0.4.2 |  |
 
 ## Sprint 0: Concept and plan
 
@@ -181,6 +182,16 @@ A task is done when
 | 10.4.1 | Library updates before the release: the latest Fabric API and NeoForge of every node, for building and testing (the mod requires any Fabric API). The mail libraries, SnakeYAML Engine, JUnit, GreenMail, Gradle 9.9.4 and Stonecutter 0.10.1 are the newest; no open Dependabot pull requests. | ✅ |
 | 10.5 | Tests on all nodes: unit tests, runner, GameTests locally and on the VM; CI after the push, which waits for the consent of the user.  Locally on 2026-12-25: `./gradlew build` (the unit tests of `core` and the runner, formatting) and the GameTests of all ten nodes with new test worlds pass (71 tests on 1.21.1-fabric, 9 on 1.21.1-neoforge, 72 on each of the others); the built jars of 1.21.1 for Fabric and NeoForge, alone on a class path, send a mail through the libraries inside them. On the VM on 2026-12-25 (commit c159099): `./gradlew build` and the GameTests of all ten nodes pass with the same numbers. After task 10.4.1 (commit aa72a10) on 2026-12-25: locally `./gradlew build` and the GameTests of all ten nodes pass with the same numbers; CI on GitHub passes (Build: formatting, unit tests on Linux and Windows, GameTests of all ten nodes and the client GameTests of the Fabric nodes; one job failed with HTTP 429 of Maven Central and passed on its rerun). On the VM on 2026-12-26 (commit aa72a10): `./gradlew build` and the GameTests of all ten nodes pass with the same numbers; the VM downloads at about 36 MB/s since the host's Wi-Fi adapter has no Receive Segment Coalescing. | ✅ |
 | 10.6 | Release 0.4.1, when the user asks for it (it replaces 9.2): version, changelog (memory, no lookup of the computer's name, built against c0de 0.7.3). The user asked for it on 2026-12-25. Released on 2026-12-25 from commit dd8d765 (tag v0.4.1): the release workflow built and tested every node and published the GitHub pre-release (21 files), Modrinth (client and server) and CurseForge. | ✅ |
+
+## Sprint 11: c0de 0.7.4
+
+**Goal:** built and tested against c0de 0.7.4 and released as 0.4.2 (requested by the user on 2026-12-26).
+
+| Task | Description | Done |
+|---|---|:---:|
+| 11.1 | `deps.c0de` 0.7.4 (`deps.c0de_min` stays 0.6.1), Loom back-compat 0.4.3 → 0.4.4. GreenMail 2.1.18 → 2.1.19 for the tests. No open Dependabot pull requests; the other libraries and loaders are the newest. |  |
+| 11.2 | Tests on all nodes: unit tests, runner, GameTests locally and on the VM, CI. |  |
+| 11.3 | Release 0.4.2 (patch release, requested by the user on 2026-12-26): version, changelog. |  |
 
 ## Risks
 

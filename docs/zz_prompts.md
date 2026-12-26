@@ -223,3 +223,7 @@ the vm crashed due to out of memory issues. I've restarted it
 I restarted Windows and the VM is back
 
 merge c0de paint sprint-10 into main. Also, I have started pageant and loaded the ssh key, so you can ssh to push again
+
+## 2026-12-26 – c0de 0.7.4 and a patch release
+
+yes, update c0de net and c0de paint to 0.7.4 and do a patch release of both

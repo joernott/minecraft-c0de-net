@@ -3,7 +3,7 @@
 mod.id = "c0de_net"
 mod.name = "c0de net"
 mod.group = "de.joernott.c0denet"
-mod.version = "0.4.1"
+mod.version = "0.4.2"
 mod.description = "Network libraries for c0de: c0de_net/http sends HTTP requests, c0de_net/mail sends and reads mail, from the client of the player who runs the program."
 mod.authors = "Jörn Ott"
 mod.license = "BSD-3-Clause"
@@ -15,7 +15,7 @@ publish.modrinth_id = "P2irzbnD"
 publish.curseforge_id = "1800920"
 
 # The version of c0de the mod is built and tested against
-deps.c0de = "0.7.3"
+deps.c0de = "0.7.4"
 # The oldest version of c0de the mod works with: the mod requires it or any later version with the same major
 # version (task 9.3). Raised only when c0de net needs something new of c0de, e.g. a changed API.
 deps.c0de_min = "0.6.1"

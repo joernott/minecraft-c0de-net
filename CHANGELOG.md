@@ -2,6 +2,12 @@
 
 All notable changes of c0de net. The section of a version is also its changelog on Modrinth.
 
+## 0.4.2
+
+Built and tested against c0de 0.7.4. It still requires c0de 0.6.1 or later.
+
+- Built against c0de 0.7.4, which updates the libraries of its vault; nothing changes in what the mod does.
+
 ## 0.4.1
 
 Less memory, for c0de 0.6.1 and newer, built against c0de 0.7.3.
