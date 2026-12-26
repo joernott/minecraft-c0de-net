@@ -189,8 +189,8 @@ A task is done when
 
 | Task | Description | Done |
 |---|---|:---:|
-| 11.1 | `deps.c0de` 0.7.4 (`deps.c0de_min` stays 0.6.1), Loom back-compat 0.4.3 → 0.4.4. GreenMail 2.1.18 → 2.1.19 for the tests. No open Dependabot pull requests; the other libraries and loaders are the newest. |  |
-| 11.2 | Tests on all nodes: unit tests, runner, GameTests locally and on the VM, CI. |  |
+| 11.1 | `deps.c0de` 0.7.4 (`deps.c0de_min` stays 0.6.1), Loom back-compat 0.4.3 → 0.4.4. GreenMail 2.1.18 → 2.1.19 for the tests. No open Dependabot pull requests; the other libraries and loaders are the newest.  | ✅ |
+| 11.2 | Tests on all nodes: unit tests, runner, GameTests locally and on the VM, CI.   Done on 2026-12-26 for commit 0832e32: locally and on the VM `./gradlew build` and the GameTests of all ten nodes pass with new test worlds (71 tests on 1.21.1-fabric, 9 on 1.21.1-neoforge, 72 on each of the others); CI on GitHub passes (one job could not reach the plugin repository and passed on its rerun). | ✅ |
 | 11.3 | Release 0.4.2 (patch release, requested by the user on 2026-12-26): version, changelog. |  |
 
 ## Risks
